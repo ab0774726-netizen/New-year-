@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080705">
+
+<title>The New Year Surprise | 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #e8bd70;
+  --gold2: #a87932;
+  --black: #080705;
+  --white: #f7edda;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, #38250d55, transparent 65%),
+    linear-gradient(135deg,#080705,#171108,#050505);
+  z-index: -2;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.music {
+  position: fixed;
+  right: 17px;
+  top: 17px;
+  z-index: 20;
+  border: 1px solid var(--gold2);
+  background: #171108e8;
+  color: var(--gold);
+  padding: 11px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.section {
+  display: none;
+  min-height: 100svh;
+  padding: 85px 22px 45px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.section.active {
+  display: flex;
+  animation: enter 1s ease;
+}
+
+@keyframes enter {
+  from {opacity:0; transform:translateY(18px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.wrap {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 10px;
+  margin-bottom: 28px;
+  line-height: 2;
+}
+
+h1,h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+.heading {
+  font-size: clamp(45px,12vw,78px);
+  line-height: 1.05;
+  color: var(--gold);
+  text-shadow: 0 0 35px #c18b3a44;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(35px,10vw,65px);
+  color: #f4d18c;
+  margin: 18px 0;
+}
+
+.description {
+  color: #b9ad99;
+  font-size: 13px;
+  line-height: 2;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+.gold-line {
+  height: 1px;
+  width: 95px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin: 28px auto;
+}
+
+.btn {
+  background: linear-gradient(135deg,#f3d28c,#a6752b);
+  border: none;
+  color: #100b04;
+  padding: 16px 25px;
+  margin: 12px 5px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 25px #d5a94c30;
+  transition: .3s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold2);
+  color: var(--gold);
+}
+
+.small-note {
+  color: #81735d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 30px;
+}
+
+/* INTRO */
+
+.crown {
+  font-size: 40px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+/* COUNTDOWN */
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 35px 0;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  width: 75px;
+  padding: 15px 5px;
+  background: #171108;
+  border: 1px solid #9d753c;
+  box-shadow: 0 0 20px #d6a44b15;
+}
+
+.time-box strong {
+  display: block;
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 25px;
+}
+
+.time-box span {
+  font-size: 8px;
+  color: #a99a80;
+  letter-spacing: 1px;
+}
+
+/* GIFT */
+
+.gift-area {
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gift {
+  width: 125px;
+  height: 105px;
+  background: linear-gradient(135deg,#d9aa4b,#80501c);
+  position: relative;
+  border: 2px solid #f4d28a;
+  box-shadow: 0 15px 40px #c58c3033;
+  cursor: pointer;
+  animation: float 2.5s infinite;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 100%;
+  left: 48px;
+  background: #f5d18b;
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  left: 0;
+  top: -12px;
+  background: #edc477;
+  border: 1px solid #fff0b8;
+}
+
+.bow {
+  position: absolute;
+  top: -34px;
+  left: 39px;
+  width: 48px;
+  height: 25px;
+  border: 7px solid #e8bd70;
+  border-radius: 50%;
+}
+
+.gift.open {
+  animation: openGift .8s forwards;
+}
+
+@keyframes openGift {
+  to {transform:scale(1.4) rotate(-10deg); opacity:0;}
+}
+
+.reveal {
+  display: none;
+  padding: 20px;
+  border: 1px solid var(--gold2);
+  background: #171108;
+  animation: enter 1s ease;
+}
+
+/* LETTER */
+
+.letter {
+  border: 1px solid #9e793d;
+  padding: 28px 22px;
+  background: linear-gradient(145deg,#1b150b,#0c0a07);
+  text-align: left;
+  line-height: 2;
+  color: #e6d8be;
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 19px;
+  box-shadow: 0 10px 50px #000;
+  min-height: 280px;
+}
+
+.letter h3 {
+  color: var(--gold);
+  text-align: center;
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* MEMORY CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  margin: 30px 0;
+}
+
+.card {
+  border: 1px solid #85632e;
+  padding: 23px 10px;
+  background: #171108;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.card b {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.card span {
+  color: #a99c85;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* FINAL */
+
+.big-year {
+  font-size: clamp(90px,25vw,150px);
+  font-family: Georgia,serif;
+  color: var(--gold);
+  text-shadow: 0 0 40px #d8a94f66;
+}
+
+.footer {
+  color: #84745a;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 35px;
+}
+
+@media(max-width:400px) {
+  .time-box {width:65px;}
+  .cards {gap:8px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<canvas id="fireworks"></canvas>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  ♫ MUSIC OFF
+</button>
+
+<!-- SECTION 1 -->
+
+<section class="section active" id="s1">
+<div class="wrap">
+
+  <div class="crown">✧</div>
+
+  <div class="eyebrow">A SPECIAL EXPERIENCE • 2027</div>
+
+  <h1 class="heading">Something<br>Magical</h1>
+
+  <div class="script">is waiting for you...</div>
+
+  <div class="gold-line"></div>
+
+  <p class="description">
+    Not every gift comes in a box.<br>
+    Some come straight from the heart.
+  </p>
+
+  <button class="btn" onclick="next(2)">
+    ENTER THE EXPERIENCE ✦
+  </button>
+
+  <div class="small-note">MADE WITH LOVE • JUST FOR YOU</div>
+</div>
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="section" id="s2">
+<div class="wrap">
+
+  <div class="eyebrow">THE LAST MOMENTS OF ANOTHER CHAPTER</div>
+
+  <h1 class="heading">A New Beginning</h1>
+
+  <p class="description">
+    Every second brings us closer to a brand new chapter.
+    Let's welcome it with hope and happiness.
+  </p>
+
+  <div class="timer">
+    <div class="time-box">
+      <strong id="days">00</strong><span>DAYS</span>
+    </div>
+    <div class="time-box">
+      <strong id="hours">00</strong><span>HOURS</span>
+    </div>
+    <div class="time-box">
+      <strong id="mins">00</strong><span>MINUTES</span>
+    </div>
+    <div class="time-box">
+      <strong id="secs">00</strong><span>SECONDS</span>
+    </div>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <p class="script">The best is yet to come.</p>
+
+  <button class="btn" onclick="next(3)">NEXT SURPRISE →</button>
+</div>
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="section" id="s3">
+<div class="wrap">
+
+  <div class="eyebrow">A LITTLE GIFT FROM MY HEART</div>
+
+  <h1 class="heading">A Golden Gift</h1>
+
+  <p class="description">
+    There's something special inside this little box.
+    Tap it to discover your surprise.
+  </p>
+
+  <div class="gift-area">
+    <div class="gift" id="gift" onclick="openGift()">
+      <div class="bow"></div>
+    </div>
+  </div>
+
+  <div class="reveal" id="giftReveal">
+    <div class="script">You are a blessing!</div>
+    <p class="description">
+      The greatest gift isn't something money can buy.
+      It's having someone wonderful in your life.
+    </p>
+    <span class="gold">♡ ALWAYS SPECIAL ♡</span>
+  </div>
+
+  <button class="btn" onclick="next(4)">CONTINUE →</button>
+</div>
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="section" id="s4">
+<div class="wrap">
+
+  <div class="eyebrow">A FEW THINGS TO REMEMBER</div>
+
+  <h1 class="heading">For My Sister</h1>
+
+  <p class="description">
+    Some words deserve to be remembered forever.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <b>Stay Strong</b>
+      <span>May every challenge make you stronger.</span>
+    </div>
+
+    <div class="card">
+      <b>Keep Smiling</b>
+      <span>May happiness always find you.</span>
+    </div>
+
+    <div class="card">
+      <b>Dream Big</b>
+      <span>Never stop believing in your dreams.</span>
+    </div>
+
+    <div class="card">
+      <b>Keep Shining</b>
+      <span>Your future deserves the brightest light.</span>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="next(5)">ONE MORE THING →</button>
+</div>
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="section" id="s5">
+<div class="wrap">
+
+  <div class="eyebrow">A LETTER FROM YOUR BROTHER</div>
+
+  <h1 class="heading">Dear Sister...</h1>
+
+  <div class="gold-line"></div>
+
+  <div class="letter">
+    <h3>To My Wonderful Sister ♡</h3>
+    <div id="typed"></div>
+  </div>
+
+  <button class="btn" onclick="showLetter()">READ THE FULL LETTER</button>
+
+  <br>
+
+  <button class="btn btn-outline" onclick="next(6)">
+    THE FINAL SURPRISE →
+  </button>
+</div>
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="section" id="s6">
+<div class="wrap">
+
+  <div class="eyebrow">A BRAND NEW CHAPTER BEGINS</div>
+
+  <div class="big-year">2027</div>
+
+  <h1 class="heading" style="font-size:42px">
+    HAPPY NEW YEAR!
+  </h1>
+
+  <div class="script">To the best sister ever ♡</div>
+
+  <div class="gold-line"></div>
+
+  <p class="description">
+    May this year bring you endless reasons to smile,
+    beautiful memories to cherish,
+    courage to chase your dreams,
+    and happiness in every little moment.
+
+    <br><br>
+
+    Whatever happens, never forget how special you are.
+    I will always be cheering for you.
+  </p>
+
+  <h2 class="script">With endless love ♡</h2>
+
+  <p class="gold">YOUR BROTHER</p>
+
+  <div class="footer">
+    A NEW YEAR • A NEW CHAPTER • FOREVER FAMILY
+  </div>
+
+  <button class="btn" onclick="celebrate()">CELEBRATE AGAIN ✨</button>
+
+  <br>
+
+  <button class="btn btn-outline" onclick="next(1)">
+    REPLAY THE SURPRISE ↻
+  </button>
+
+</div>
+</section>
+
+<script>
+
+// NAVIGATION
+
+let current = 1;
+
+function next(n) {
+  document.getElementById("s"+current).classList.remove("active");
+  document.getElementById("s"+n).classList.add("active");
+
+  current = n;
+
+  window.scrollTo(0,0);
+
+  if(n === 5) startTyping();
+  if(n === 6) celebrate();
+}
+
+// COUNTDOWN
+
+const target = new Date("2027-01-01T00:00:00+05:30");
+
+function updateTimer() {
+  let diff = target - new Date();
+
+  if(diff <= 0) {
+    ["days","hours","mins","secs"].forEach(
+      id => document.getElementById(id).textContent = "00"
+    );
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff/86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(diff/3600000)%24;
+
+  document.getElementById("mins").textContent =
+    Math.floor(diff/60000)%60;
+
+  document.getElementById("secs").textContent =
+    Math.floor(diff/1000)%60;
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+// GIFT OPENING
+
+let opened = false;
+
+function openGift() {
+  if(opened) return;
+  opened = true;
+
+  document.getElementById("gift").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("gift").style.display="none";
+    document.getElementById("giftReveal").style.display="block";
+  },600);
+
+  burst(innerWidth/2,innerHeight/2);
+}
+
+// LETTER TYPING
+
+const letterText =
+`As another beautiful year begins, I just want to tell you something.
+
+Thank you for being my sister. Life is not always perfect, and we may not always agree on everything, but that will never change how much you mean to me.
+
+I hope 2027 gives you countless reasons to smile. I hope you achieve the dreams you keep in your heart and discover how amazing your future can be.
+
+Never underestimate yourself. You are capable of so much more than you realise.
+
+Remember, you don't have to be perfect to be wonderful.
+
+No matter how old we get or how much life changes, you will always be my sister and someone I will always wish the best for.
+
+Happy New Year!
+
+With lots of love,
+Your Brother ❤️`;
+
+let typingStarted = false;
+let typingIndex = 0;
+
+function startTyping() {
+  if(typingStarted) return;
+
+  typingStarted = true;
+
+  const box = document.getElementById("typed");
+
+  function type() {
+    if(typingIndex >= letterText.length) return;
+
+    box.textContent += letterText[typingIndex];
+
+    typingIndex++;
+
+    setTimeout(type,20);
+  }
+
+  type();
+}
+
+function showLetter() {
+  typingStarted = true;
+  typingIndex = letterText.length;
+  document.getElementById("typed").textContent = letterText;
+}
+
+// GOLDEN PARTICLES
+
+const pc = document.getElementById("particles");
+const pctx = pc.getContext("2d");
+
+let stars = [];
+
+function resize() {
+  pc.width = innerWidth;
+  pc.height = innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+for(let i=0;i<90;i++) {
+  stars.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    size:Math.random()*2+0.4,
+    speed:Math.random()*.5+.15,
+    alpha:Math.random()
+  });
+}
+
+function drawStars() {
+  pctx.clearRect(0,0,pc.width,pc.height);
+
+  stars.forEach(s=>{
+    s.y-=s.speed;
+
+    if(s.y<0) {
+      s.y=innerHeight;
+      s.x=Math.random()*innerWidth;
+    }
+
+    s.alpha += (Math.random()-.5)*.06;
+    s.alpha=Math.max(.1,Math.min(1,s.alpha));
+
+    pctx.globalAlpha=s.alpha;
+    pctx.fillStyle="#eac477";
+    pctx.beginPath();
+    pctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+    pctx.fill();
+  });
+
+  pctx.globalAlpha=1;
+  requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+// FIREWORKS
+
+const fc = document.getElementById("fireworks");
+const fctx = fc.getContext("2d");
+
+fc.width=innerWidth;
+fc.height=innerHeight;
+
+window.addEventListener("resize",()=>{
+  fc.width=innerWidth;
+  fc.height=innerHeight;
+});
+
+let sparks=[];
+
+function burst(x,y) {
+  for(let i=0;i<75;i++) {
+    let angle=Math.random()*Math.PI*2;
+    let speed=Math.random()*5+1;
+
+    sparks.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:100,
+      color:["#f5d58c","#e8bd70","#ffffff","#b98437"][
+        Math.floor(Math.random()*4)
+      ]
+    });
+  }
+}
+
+function fireworkLoop() {
+  fctx.clearRect(0,0,fc.width,fc.height);
+
+  sparks.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=.035;
+    p.life--;
+
+    fctx.globalAlpha=Math.max(0,p.life/100);
+    fctx.fillStyle=p.color;
+
+    fctx.beginPath();
+    fctx.arc(p.x,p.y,2,0,Math.PI*2);
+    fctx.fill();
+
+    if(p.life<=0) sparks.splice(i,1);
+  });
+
+  fctx.globalAlpha=1;
+  requestAnimationFrame(fireworkLoop);
+}
+
+fireworkLoop();
+
+let celebrationTimer;
+
+function celebrate() {
+  burst(innerWidth*.5,innerHeight*.3);
+  burst(innerWidth*.25,innerHeight*.4);
+  burst(innerWidth*.75,innerHeight*.4);
+
+  clearInterval(celebrationTimer);
+
+  celebrationTimer=setInterval(()=>{
+    burst(
+      Math.random()*innerWidth,
+      Math.random()*innerHeight*.6
+    );
+  },800);
+}
+
+// MUSIC: ORIGINAL SYNTHESIZED MELODY
+
+let audio=null;
+let musicOn=false;
+let musicTimer=null;
+let noteIndex=0;
+
+const melody=[523.25,659.25,783.99,659.25,
+              587.33,698.46,880,783.99,
+              659.25,783.99,987.77,880];
+
+function playNote() {
+  if(!audio || !musicOn) return;
+
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
+  osc.type="sine";
+  osc.frequency.value=melody[noteIndex%melody.length];
+
+  gain.gain.setValueAtTime(.045,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    .001,audio.currentTime+.45
+  );
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  osc.stop(audio.currentTime+.45);
+
+  noteIndex++;
+}
+
+async function toggleMusic() {
+  const btn=document.getElementById("musicBtn");
+
+  if(!audio) {
+    audio=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audio.state==="suspended") await audio.resume();
+
+  musicOn=!musicOn;
+
+  if(musicOn) {
+    btn.textContent="♫ MUSIC ON";
+    playNote();
+    musicTimer=setInterval(playNote,500);
+  } else {
+    btn.textContent="♫ MUSIC OFF";
+    clearInterval(musicTimer);
+  }
+}
+
+</script>
+
+</body>
+</html>
